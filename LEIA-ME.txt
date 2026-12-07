@@ -7,3 +7,8 @@ PROMPT LAB v3 - como usar
 
 v3.2: visual novo (preto com vermelho, cartões em forma de pasta com o botão Copiar na aba). O cartão vermelho é o último prompt usado. Apenas tema escuro. Dados e backup não mudaram; suba index.html, sw.js e os ícones.
 v3.3: filtros rápidos em pílulas no topo; botão Copiar vira ✓ ao copiar; setas/Enter/Espaço no teclado; prompt abre em painel lateral; busca destaca o trecho; brilho e inclinação nos cartões; contadores animados; 5 pontos de uso; 'Fixar em destaque' no menu ⋯ (o cartão vermelho fica o fixado, ou o último usado); tela de abertura. Efeitos respeitam 'reduzir movimento'.
+
+
+v3.4 - Dagner UI: tema azul, cards sem borda, menu lateral padronizado, icones novos e cache atualizado. Suba todos os arquivos incluindo a pasta dagner-ui. Mantenha a mesma URL do aplicativo. Exporte backup antes de atualizar. Nao e necessario executar o SQL novamente.
+
+v3.8: identidade Dagner PromptLab em vermelho, ícones e logo atualizados, transições de cards, botões e menu lateral harmonizadas com MaxControl e RelatPost. Movimento reduzido respeitado. Os dados e integrações foram preservados.

@@ -1,0 +1,20 @@
+PromptLab-v3.10
+
+Barra inferior em telas estreitas, com ícones, nomes e menu Mais.
+
+PromptLab-v3.9
+
+Contraste do texto branco no hover vermelho corrigido.
+
+Histórico anterior
+
+PromptLab 3.8 — Dagner UI 3.8
+
+- Nova identidade Dagner PromptLab em vermelho aplicada ao logo lateral, cabeçalho, tela de abertura, favicon e ícones de instalação.
+- Acentos, seleção, foco e botões seguem o vermelho da marca nos temas escuro e claro, com texto de alto contraste.
+- Barra lateral, botões e filtros receberam transições consistentes com MaxControl e RelatPost.
+- Cards receberam contorno e brilho discretos no hover/foco, elevação suave e animação curta de entrada.
+- Movimento reduzido continua respeitado; sem animações persistentes em telas touch.
+- Dados, sincronização, backups, SQL e funções do aplicativo foram preservados.
+
+Para atualizar, faça um backup pelo próprio aplicativo, extraia o ZIP e publique todos os arquivos na mesma pasta e URL atuais. Inclua dagner-ui, fonts e os novos arquivos de marca. Não é necessário executar o SQL novamente. Reabra o app para atualizar o cache.

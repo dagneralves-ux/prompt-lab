@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-app="promptlab">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prompt Lab</title>
 <meta name="description" content="Biblioteca pessoal de prompts">
-<meta name="theme-color" content="#08090d">
+<meta name="theme-color" content="#090909">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,25 +17,25 @@
 :root{
   --bg:#07080c;--bg2:#0c0e15;--panel:rgba(20,22,31,.72);--card:rgba(22,24,34,.78);--card-h:rgba(28,31,43,.9);--field:rgba(255,255,255,.045);
   --text:#f4f5fa;--muted:#9097aa;--muted2:#646b7d;--line:rgba(255,255,255,.085);--line2:rgba(255,255,255,.15);
-  --accent:#8b7cff;--accent2:#b8aeff;--accent-ink:#c9c2ff;--glow:rgba(139,124,255,.3);--cyan:#62d9ff;--green:#45dfad;--red:#ff5e7a;--yellow:#f9c65d;
+  --accent:#e51e2a;--accent2:#f43b45;--accent-ink:#fff;--glow:rgba(229,30,42,.22);--cyan:#62d9ff;--green:#45dfad;--red:#e51e2a;--yellow:#f9c65d;
   --shadow:0 24px 70px rgba(0,0,0,.45);--r:18px;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono","SF Mono",Consolas,monospace;
-  --page:radial-gradient(900px 500px at 12% -5%,rgba(139,124,255,.16),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(98,217,255,.09),transparent 60%),linear-gradient(160deg,#05060a,#090a10 55%,#05060a);
+  --page:radial-gradient(900px 500px at 12% -5%,rgba(229,30,42,.13),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(98,217,255,.06),transparent 60%),linear-gradient(160deg,#05060a,#090a10 55%,#05060a);
   color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#f4f5fb;--bg2:#fff;--panel:rgba(255,255,255,.8);--card:rgba(255,255,255,.92);--card-h:#fff;--field:rgba(20,25,60,.04);
   --text:#161a2e;--muted:#5e6580;--muted2:#8890a8;--line:rgba(20,25,60,.1);--line2:rgba(20,25,60,.18);
-  --accent:#6a58f2;--accent2:#5444dd;--accent-ink:#4b3bd1;--glow:rgba(106,88,242,.25);--cyan:#0f8fb8;--green:#12935f;--red:#d93352;--yellow:#b27600;
+  --accent:#d71925;--accent2:#bd111b;--accent-ink:#fff;--glow:rgba(215,25,37,.16);--cyan:#0f8fb8;--green:#12935f;--red:#d71925;--yellow:#b27600;
   --shadow:0 16px 45px rgba(40,45,100,.12);
-  --page:radial-gradient(900px 500px at 12% -5%,rgba(106,88,242,.12),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(15,143,184,.08),transparent 60%),linear-gradient(160deg,#f6f7fd,#eef0fa);
+  --page:radial-gradient(900px 500px at 12% -5%,rgba(215,25,37,.09),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(15,143,184,.05),transparent 60%),linear-gradient(160deg,#f6f7fd,#eef0fa);
   color-scheme:light;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-theme="light"]){
   --bg:#f4f5fb;--bg2:#fff;--panel:rgba(255,255,255,.8);--card:rgba(255,255,255,.92);--card-h:#fff;--field:rgba(20,25,60,.04);
   --text:#161a2e;--muted:#5e6580;--muted2:#8890a8;--line:rgba(20,25,60,.1);--line2:rgba(20,25,60,.18);
-  --accent:#6a58f2;--accent2:#5444dd;--accent-ink:#4b3bd1;--glow:rgba(106,88,242,.25);--cyan:#0f8fb8;--green:#12935f;--red:#d93352;--yellow:#b27600;
+  --accent:#d71925;--accent2:#bd111b;--accent-ink:#fff;--glow:rgba(215,25,37,.16);--cyan:#0f8fb8;--green:#12935f;--red:#d71925;--yellow:#b27600;
   --shadow:0 16px 45px rgba(40,45,100,.12);
-  --page:radial-gradient(900px 500px at 12% -5%,rgba(106,88,242,.12),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(15,143,184,.08),transparent 60%),linear-gradient(160deg,#f6f7fd,#eef0fa);
+  --page:radial-gradient(900px 500px at 12% -5%,rgba(215,25,37,.09),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(15,143,184,.05),transparent 60%),linear-gradient(160deg,#f6f7fd,#eef0fa);
   color-scheme:light;}}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -51,7 +51,7 @@ button{cursor:pointer;border:0;background:none}
 .header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(22px) saturate(150%);border-bottom:1px solid var(--line)}
 .hin{max-width:1500px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;min-width:max-content}
-.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#9d8fff,#6a58f2);box-shadow:0 0 28px var(--glow),inset 0 1px rgba(255,255,255,.4)}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#f43b45,#c81420);box-shadow:0 0 28px var(--glow),inset 0 1px rgba(255,255,255,.4)}
 .mark svg{width:21px;height:21px}
 .bname{font-size:17px;font-weight:800;letter-spacing:-.4px}.bname span{color:var(--accent2)}
 .search{flex:1;max-width:680px;margin:0 auto;position:relative}
@@ -63,7 +63,7 @@ button{cursor:pointer;border:0;background:none}
 .ibtn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--muted);transition:.2s;white-space:nowrap}
 .ibtn{width:40px;height:40px}.btn{height:40px;padding:0 15px;font-weight:650}
 .ibtn:hover,.btn:hover{color:var(--text);border-color:var(--line2);background:color-mix(in srgb,var(--field) 60%,var(--line))}
-.btn.primary{color:#fff;border-color:transparent;background:linear-gradient(135deg,#9a8dff,#6a58f2);box-shadow:0 8px 26px var(--glow)}
+.btn.primary{color:#fff;border-color:transparent;background:linear-gradient(135deg,#f43b45,#c81420);box-shadow:0 8px 26px var(--glow)}
 .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px);color:#fff}
 .btn.sm{height:34px;padding:0 12px;font-size:12.5px;border-radius:10px}
 .btn.danger:hover{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
@@ -135,7 +135,7 @@ select.sel option{background:var(--bg2);color:var(--text)}
 .cards.list .prev{-webkit-line-clamp:2;flex:none}
 .cards.list .cfoot{border:0;margin:0;padding:0;flex-direction:column;align-items:flex-end}
 .cards.list .card h3{margin-top:8px}
-.step{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#9a8dff,#6a58f2);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.step{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#f43b45,#c81420);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
 .empty{display:none;min-height:360px;align-items:center;justify-content:center;text-align:center;padding:40px}.empty.on{display:flex}
 .empty .eb{max-width:420px}.eicon{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,transparent),color-mix(in srgb,var(--cyan) 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);display:grid;place-items:center;margin:0 auto 16px;color:var(--accent-ink)}
 .empty h2{font-size:20px;margin-bottom:6px}.empty p{color:var(--muted);margin-bottom:16px}
@@ -192,7 +192,7 @@ dialog[open]{animation:pop .22s cubic-bezier(.2,.75,.2,1);display:flex;flex-dire
 .toast{display:flex;align-items:center;gap:12px;min-width:240px;max-width:min(420px,90vw);padding:12px 14px;border-radius:13px;background:var(--text);color:var(--bg);font-weight:550;box-shadow:var(--shadow);animation:pop .22s both}
 .toast.err{background:var(--red);color:#fff}.toast.out{opacity:0;transform:translateY(8px);transition:.22s}
 .toast button{color:var(--accent);font-weight:800;padding:2px 6px;margin-left:auto}
-:root[data-theme="dark"] .toast button,:root:not([data-theme]) .toast button{color:#6a58f2}
+:root[data-theme="dark"] .toast button,:root:not([data-theme]) .toast button{color:#e51e2a}
 .fab{display:none}
 @media (max-width:640px){.aitx{display:none}.btn[data-act=ai]{width:40px;padding:0}}
 .seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-weight:650;font-size:12.5px}.seg2 button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink);border-color:var(--accent)}
@@ -212,7 +212,7 @@ dialog[open]{animation:pop .22s cubic-bezier(.2,.75,.2,1);display:flex;flex-dire
   .kbd{display:none}.search input{padding-right:16px}
   .stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.g2,.g3,.synrow{grid-template-columns:1fr}
   .btn.primary.deskonly{display:none}
-  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#9a8dff,#6a58f2);color:#fff;box-shadow:0 10px 30px var(--glow);z-index:35}
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f43b45,#c81420);color:#fff;box-shadow:0 10px 30px var(--glow);z-index:35}
   .fab .ic{width:26px;height:26px}
   .cards.list .card{flex-direction:column;align-items:stretch}.cards.list .cfoot{flex-direction:row;align-items:center}
   dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}
@@ -400,97 +400,82 @@ body::before{content:"";position:fixed;top:-120px;right:-6vw;width:56vw;height:4
 .eicon{border-radius:50%;background:none;border:7px solid var(--accent);width:76px;height:76px;color:var(--accent)}
 .empty h2{font-weight:600}
 </style>
+<link rel="stylesheet" href="dagner-ui/tokens.css?v=39">
+<link rel="stylesheet" href="dagner-ui/promptlab.css?v=39">
+<link rel="stylesheet" href="dagner-ui/rail.css?v=38">
+<link rel="stylesheet" href="dagner-ui/foundation.css?v=38">
+<script src="dagner-ui/rail.js?v=38"></script>
+<link rel="stylesheet" href="dagner-ui/mobile-nav.css?v=1">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="mark"></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
-<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 21h16"/></symbol>
-<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
-<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
-<symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3v1M7 18h5a3 3 0 0 0 3-3v-1"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9Z"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8ZM7 7h.01"/></symbol>
-<symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 1.5 3L20 8.5 16.5 10 15 13l-1.5-3L10 8.5 13.5 7ZM5 21l9-9M4 7l.8 1.7L6.5 9.5 4.8 10.3 4 12l-.8-1.7L1.5 9.5l1.7-.8Z"/></symbol>
-<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></symbol>
-<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9Z"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></symbol>
-<symbol id="i-prompt" viewBox="0 0 24 24"><path d="m4 7 5 5-5 5M12 18h8"/></symbol>
-</defs></svg>
 
-<header class="header"><div class="hin">
-  <div class="brand"><div class="mark" aria-hidden="true"></div><div class="bname">Prompt<span>Lab</span></div></div>
-  <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="search">Buscar prompts</label><input id="search" type="search" placeholder="Buscar por título, texto, tag ou modelo…" autocomplete="off" spellcheck="false"><div class="kbd">Ctrl K</div></div>
-  <div class="hact">
-    <button class="btn primary deskonly" data-act="new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo prompt</button>
-    <button class="btn deskonly2" data-act="ai" title="Criar prompt com IA (Gemini)"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span class="aitx">Criar com IA</span></button>
-    <button class="ibtn" hidden data-act="theme" id="themeBtn" aria-label="Alternar tema" title="Tema"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <button class="ibtn" data-act="settings" aria-label="Dados, backup e sincronização" title="Dados e backup"><svg class="ic" aria-hidden="true"><use href="#i-set"/></svg><span class="dotwarn" id="warnDot" hidden></span></button>
-  </div>
-</div></header>
+
+
 
 <main class="shell">
-  <section class="hero">
-    <div><h1><span class="sr">Prompt Lab</span><span aria-hidden="true">PR<i class="oo"></i>MPT LAB</span></h1><p>Salve uma vez, encontre em segundos, preencha as variáveis e copie. Tudo guardado no seu aparelho.</p></div>
-    <div class="stats" aria-label="Resumo">
-      <div class="stat"><b id="stCount">0</b><span>prompts</span></div>
-      <div class="stat"><b id="stFav">0</b><span>favoritos</span></div>
-      <div class="stat"><b id="stUse">0</b><span>usos</span></div>
-      <div class="stat sync"><span>Dados</span><b><i class="pdot" id="stDot"></i><span id="stTxt">Só neste aparelho</span></b></div>
-    </div>
-  </section>
+  
 
   <div class="layout">
-    <aside class="side"><div class="panel">
-      <div class="stitle">Biblioteca</div><div class="fl" id="navMain"></div>
-      <div class="sec"><div class="stitle">Coleções <button data-act="colnew" aria-label="Nova coleção" title="Nova coleção"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="fl" id="navCols"></div></div>
+    <aside class="side" id="du-rail" aria-label="Menu lateral"><div class="panel"><div class="pl-side-brand"><img src="brand-promptlab.webp" alt="Dagner PromptLab" width="104" height="104"><span class="du-rail-brand-name">PromptLab</span></div>
+      <div class="du-rail-scroll">
+      <div class="stitle">Biblioteca</div><div class="fl" id="navMain"></div><button type="button" class="fb pl-mobile-colnew" data-act="colnew" title="Nova coleção" aria-label="Nova coleção"><i class="ti ti-folder-plus du-icon" aria-hidden="true"></i><span>Nova coleção</span></button><button type="button" class="du-rail-button du-rail-compact-only" data-du-expand="navCols" title="Mostrar coleções" aria-label="Mostrar coleções"><i class="du-rail-icon ti ti-folder du-icon" aria-hidden="true"></i></button><button type="button" class="du-rail-button du-rail-compact-only" data-du-expand="navCats" title="Mostrar categorias" aria-label="Mostrar categorias"><i class="du-rail-icon ti ti-category du-icon" aria-hidden="true"></i></button><button type="button" class="du-rail-button du-rail-compact-only" data-du-expand="navTags" title="Mostrar tags" aria-label="Mostrar tags"><i class="du-rail-icon ti ti-tag du-icon" aria-hidden="true"></i></button>
+      <div class="sec"><div class="stitle">Coleções <button data-act="colnew" aria-label="Nova coleção" title="Nova coleção"><i class="ic ti ti-plus du-icon" aria-hidden="true"></i></button></div><div class="fl" id="navCols"></div></div>
       <div class="sec"><div class="stitle">Categorias</div><div class="fl" id="navCats"></div></div>
-      <div class="sec hidem"><div class="stitle">Tags</div><div class="tagc" id="navTags"></div></div>
+      <div class="sec hidem"><div class="stitle">Tags</div><div class="tagc" id="navTags"></div></div></div>
+      <div class="du-rail-footer"><button type="button" id="du-rail-toggle" class="du-rail-button du-rail-toggle" aria-controls="du-rail" aria-expanded="false" aria-label="Expandir menu" title="Expandir menu"><i class="du-rail-icon ti ti-layout-sidebar-left-expand du-icon du-toggle-chevron" aria-hidden="true"></i><span class="du-rail-label">Expandir menu</span></button></div>
     </div></aside>
 
-    <section>
+    <section class="workspace">
+<header class="header"><div class="hin">
+  <div class="brand"><div class="mark" aria-hidden="true"></div><div class="bname">Prompt<span>Lab</span></div></div>
+  <div class="search"><i class="ic ti ti-search du-icon" aria-hidden="true"></i><label class="sr" for="search">Buscar prompts</label><input id="search" type="search" placeholder="Buscar por título, texto, tag ou modelo…" autocomplete="off" spellcheck="false"><div class="kbd">Ctrl K</div></div>
+  <div class="hact">
+    <button class="btn primary deskonly" data-act="new"><i class="ic ti ti-plus du-icon" aria-hidden="true"></i>Novo prompt</button>
+    <button class="btn deskonly2" data-act="ai" title="Criar prompt com IA (Gemini)"><i class="ic ti ti-sparkles du-icon" aria-hidden="true"></i><span class="aitx">Criar com IA</span></button>
+    <button class="ibtn" hidden data-act="theme" id="themeBtn" aria-label="Alternar tema" title="Tema"><i class="ic ti ti-moon du-icon" aria-hidden="true"></i></button>
+    <button class="ibtn" data-act="settings" aria-label="Dados, backup e sincronização" title="Dados e backup"><i class="ic ti ti-adjustments du-icon" aria-hidden="true"></i><span class="dotwarn" id="warnDot" hidden></span></button>
+  </div>
+</div></header>
+<section class="hero">
+    <div><h1>PromptLab</h1><p>Seus prompts e coleções, prontos para encontrar, adaptar e usar.</p></div>
+    <div class="stats" aria-label="Resumo">
+      <div class="stat"><span class="pl-stat-icon" aria-hidden="true"><i class="ic ti ti-terminal-2 du-icon" aria-hidden="true"></i></span><b id="stCount">0</b><span>prompts</span></div>
+      <div class="stat"><span class="pl-stat-icon" aria-hidden="true"><i class="ic ti ti-star du-icon" aria-hidden="true"></i></span><b id="stFav">0</b><span>favoritos</span></div>
+      <div class="stat"><span class="pl-stat-icon" aria-hidden="true"><i class="ic ti ti-clock du-icon" aria-hidden="true"></i></span><b id="stUse">0</b><span>usos</span></div>
+      <div class="stat sync"><span class="pl-stat-icon" aria-hidden="true"><i class="ic ti ti-cloud du-icon" aria-hidden="true"></i></span><span>Dados</span><b><i class="pdot" id="stDot"></i><span id="stTxt">Só neste aparelho</span></b></div>
+    </div>
+  </section>
+      <div class="pl-content">
       <div class="toolbar">
         <div class="viewtitle"><span id="vtTitle">Todos</span><small id="vtCount"></small></div>
         <div class="tr">
           <label class="sr" for="sort">Ordenar</label>
           <select class="sel" id="sort"><option value="updated">Mais recentes</option><option value="used">Mais usados</option><option value="title">Título A–Z</option><option value="created">Criação</option></select>
-          <div class="seg" role="group" aria-label="Modo de exibição"><button data-act="mode" data-m="grid" aria-pressed="true" aria-label="Cartões" title="Cartões"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></button><button data-act="mode" data-m="list" aria-pressed="false" aria-label="Lista" title="Lista"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button></div>
+          <div class="seg" role="group" aria-label="Modo de exibição"><button data-act="mode" data-m="grid" aria-pressed="true" aria-label="Cartões" title="Cartões"><i class="ic ti ti-layout-grid du-icon" aria-hidden="true"></i></button><button data-act="mode" data-m="list" aria-pressed="false" aria-label="Lista" title="Lista"><i class="ic ti ti-list du-icon" aria-hidden="true"></i></button></div>
         </div>
       </div>
       <div class="pills" id="pills" role="toolbar" aria-label="Filtros rápidos"></div>
       <div id="colbar" hidden></div>
       <div class="cards" id="cards"></div>
-      <div class="empty" id="empty"><div class="eb"><div class="eicon"><svg class="ic" style="width:32px;height:32px" aria-hidden="true"><use href="#i-sparkle"/></svg></div><h2 id="emTitle">Sua biblioteca está vazia</h2><p id="emText">Salve aquele prompt que você vive procurando de novo.</p><button class="btn primary" data-act="new" id="emBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo prompt</button></div></div>
-      <div class="fbar"><span id="fbState">Dica: ← ↑ ↓ → percorrem os cartões · Enter copia · Espaço abre</span><span>Prompt Lab · v3.3</span></div>
+      <div class="empty" id="empty"><div class="eb"><div class="eicon"><i class="ic ti ti-sparkles du-icon" aria-hidden="true" style="width:32px;height:32px"></i></div><h2 id="emTitle">Sua biblioteca está vazia</h2><p id="emText">Salve aquele prompt que você vive procurando de novo.</p><button class="btn primary" data-act="new" id="emBtn"><i class="ic ti ti-plus du-icon" aria-hidden="true"></i>Novo prompt</button></div></div>
+      <div class="fbar"><span id="fbState">Dica: ← ↑ ↓ → percorrem os cartões · Enter copia · Espaço abre</span><span>PromptLab · v3.7</span></div>
+      </div>
     </section>
   </div>
 </main>
-<button class="fab" data-act="new" aria-label="Novo prompt"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+<button class="fab" data-act="new" aria-label="Novo prompt"><i class="ic ti ti-plus du-icon" aria-hidden="true"></i></button>
 
 <!-- Editor -->
 <dialog id="dEdit" aria-labelledby="eTitle"><form method="dialog" id="fEdit" style="display:flex;flex-direction:column;min-height:0;flex:1">
-  <div class="dh"><div><div class="dt" id="eTitle">Novo prompt</div><div class="ds">Salvo neste aparelho. Use <code>{{variavel}}</code> para campos que você preenche antes de copiar.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dh"><div><div class="dt" id="eTitle">Novo prompt</div><div class="ds">Organize seu prompt e use <code>{{variavel}}</code> nos campos que deseja personalizar ao copiar.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db">
-    <div class="g2"><div class="field"><label for="fTitle">Título</label><input id="fTitle" maxlength="120" autocomplete="off"></div>
+    <div class="g2"><div class="field"><label for="fTitle">Título</label><input id="fTitle" maxlength="120" autocomplete="off" placeholder="Dê um nome fácil de encontrar"></div>
       <div class="field"><label for="fModel">Modelo / ferramenta</label><input id="fModel" list="dlModels" maxlength="40" autocomplete="off" placeholder="ChatGPT, Gemini, Midjourney…"><datalist id="dlModels"></datalist></div></div>
     <div class="g2"><div class="field"><label for="fCat">Categoria <button type="button" class="counter" id="btnSugCat" style="cursor:pointer;color:var(--accent-ink)">sugerir</button></label><select id="fCat"></select></div>
       <div class="field"><label for="fCol">Coleção</label><select id="fCol"></select></div></div>
-    <div class="field"><label for="fContent">Prompt <span class="counter" id="fCount">0 caracteres</span></label><textarea id="fContent" rows="11" spellcheck="false"></textarea>
-      <div class="tools"><button type="button" class="btn sm" id="btnClean"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg>Limpar texto</button><button type="button" class="btn sm" id="btnAiImp"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>Melhorar com IA</button><button type="button" class="btn sm" id="btnVar"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Inserir variável</button></div></div>
+    <div class="field"><label for="fContent">Prompt <span class="counter" id="fCount">0 caracteres</span></label><textarea id="fContent" rows="11" spellcheck="false" placeholder="Escreva ou cole seu prompt aqui…"></textarea>
+      <div class="tools"><button type="button" class="btn sm" id="btnClean"><i class="ic ti ti-wand du-icon" aria-hidden="true"></i>Limpar texto</button><button type="button" class="btn sm" id="btnAiImp"><i class="ic ti ti-sparkles du-icon" aria-hidden="true"></i>Melhorar com IA</button><button type="button" class="btn sm" id="btnVar"><i class="ic ti ti-plus du-icon" aria-hidden="true"></i>Inserir variável</button></div></div>
     <div class="field"><label for="fTag">Tags</label><div class="tag-in"><input id="fTag" placeholder="Digite e tecle Enter" maxlength="30" autocomplete="off"><button type="button" class="btn" id="btnAddTag">Adicionar</button></div><div class="tpills" id="fTags"></div><div class="tpills" id="fSug"></div></div>
     <div class="field"><label for="fNotes">Notas</label><textarea id="fNotes" rows="2" spellcheck="false" placeholder="Onde funciona melhor, ajustes, resultados…"></textarea></div>
     <div class="note" id="fWarn" hidden></div>
@@ -499,24 +484,24 @@ body::before{content:"";position:fixed;top:-120px;right:-6vw;width:56vw;height:4
 </form></dialog>
 
 <!-- Ver -->
-<dialog id="dView" aria-labelledby="vTitle2"><div class="dh"><div style="min-width:0"><div class="dt" id="vTitle2"></div><div class="vmeta" id="vMeta" style="margin-top:8px"></div></div><button class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<dialog id="dView" aria-labelledby="vTitle2"><div class="dh"><div style="min-width:0"><div class="dt" id="vTitle2"></div><div class="vmeta" id="vMeta" style="margin-top:8px"></div></div><button class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db"><div class="code" id="vCode" tabindex="0"></div><div id="vNotes" style="color:var(--muted);font-size:12.5px"></div><div class="tpills" id="vTags"></div></div>
-  <div class="df"><button class="btn danger" data-act="v-del"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button><button class="btn" data-act="v-hist" id="vHistBtn"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico</button><button class="btn" data-act="v-dup"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Duplicar</button><button class="btn" data-act="v-edit"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Editar</button><button class="btn primary" data-act="v-copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button></div>
+  <div class="df"><button class="btn danger" data-act="v-del"><i class="ic ti ti-trash du-icon" aria-hidden="true"></i>Excluir</button><button class="btn" data-act="v-hist" id="vHistBtn"><i class="ic ti ti-history du-icon" aria-hidden="true"></i>Histórico</button><button class="btn" data-act="v-dup"><i class="ic ti ti-copy du-icon" aria-hidden="true"></i>Duplicar</button><button class="btn" data-act="v-edit"><i class="ic ti ti-pencil du-icon" aria-hidden="true"></i>Editar</button><button class="btn primary" data-act="v-copy"><i class="ic ti ti-copy du-icon" aria-hidden="true"></i>Copiar</button></div>
 </dialog>
 
 <!-- Variáveis -->
 <dialog id="dVars" aria-labelledby="dvT" style="width:min(640px,calc(100vw - 24px))"><form method="dialog" id="fVars" style="display:flex;flex-direction:column;min-height:0;flex:1">
-  <div class="dh"><div><div class="dt" id="dvT">Preencha as variáveis</div><div class="ds">O prompt será copiado já com os valores. Eles ficam lembrados para a próxima vez.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dh"><div><div class="dt" id="dvT">Preencha as variáveis</div><div class="ds">O prompt será copiado já com os valores. Eles ficam lembrados para a próxima vez.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db"><div id="vFields" style="display:flex;flex-direction:column;gap:12px"></div><div><div class="lbl">Pré-visualização</div><div class="code" id="vPrev" style="max-height:26vh"></div></div></div>
-  <div class="df"><button type="button" class="btn" data-close>Cancelar</button><button class="btn primary" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar com valores</button></div>
+  <div class="df"><button type="button" class="btn" data-close>Cancelar</button><button class="btn primary" type="submit"><i class="ic ti ti-copy du-icon" aria-hidden="true"></i>Copiar com valores</button></div>
 </form></dialog>
 
 <!-- Histórico -->
-<dialog id="dHist" aria-labelledby="dhT" style="width:min(680px,calc(100vw - 24px))"><div class="dh"><div><div class="dt" id="dhT">Histórico de versões</div><div class="ds" id="dhS"></div></div><button class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="db"><div class="hlist" id="hList"></div></div></dialog>
+<dialog id="dHist" aria-labelledby="dhT" style="width:min(680px,calc(100vw - 24px))"><div class="dh"><div><div class="dt" id="dhT">Histórico de versões</div><div class="ds" id="dhS"></div></div><button class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div><div class="db"><div class="hlist" id="hList"></div></div></dialog>
 
 <!-- Coleção -->
 <dialog id="dCol" aria-labelledby="dcT" style="width:min(640px,calc(100vw - 24px))"><form method="dialog" id="fCol2" style="display:flex;flex-direction:column;min-height:0;flex:1">
-  <div class="dh"><div><div class="dt" id="dcT">Nova coleção</div><div class="ds">Uma sequência de prompts em ordem, como um fluxo de trabalho.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dh"><div><div class="dt" id="dcT">Nova coleção</div><div class="ds">Uma sequência de prompts em ordem, como um fluxo de trabalho.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db"><div class="field"><label for="cName">Nome</label><input id="cName" maxlength="40" placeholder="Ex.: Troféu" autocomplete="off"></div>
     <div><div class="lbl">Passos (na ordem)</div><div class="picklist" id="cSteps"></div></div>
     <div class="field"><label for="cAdd">Adicionar prompt</label><select id="cAdd"></select></div></div>
@@ -525,20 +510,20 @@ body::before{content:"";position:fixed;top:-120px;right:-6vw;width:56vw;height:4
 
 <!-- IA -->
 <dialog id="dAI" aria-labelledby="daT" style="width:min(720px,calc(100vw - 24px))"><form id="fAI" method="dialog" style="display:flex;flex-direction:column;min-height:0;flex:1">
-  <div class="dh"><div><div class="dt" id="daT">Criar com IA (Gemini)</div><div class="ds">Gera o texto do prompt para você revisar e salvar.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dh"><div><div class="dt" id="daT">Criar com IA</div><div class="ds">Use o Gemini para preparar um prompt. Revise o resultado antes de salvar.</div></div><button type="button" class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db">
-    <div class="seg2" id="aiMode" role="group" aria-label="O que fazer"><button type="button" data-m="create" aria-pressed="true">Criar do zero</button><button type="button" data-m="improve" aria-pressed="false">Melhorar</button><button type="button" data-m="translate" aria-pressed="false">Traduzir p/ inglês</button><button type="button" data-m="variants" aria-pressed="false">3 variações</button></div>
+    <div class="seg2" id="aiMode" role="group" aria-label="O que fazer"><button type="button" data-m="create" aria-pressed="true"><i class="ti ti-sparkles du-icon" aria-hidden="true"></i>Criar do zero</button><button type="button" data-m="improve" aria-pressed="false"><i class="ti ti-wand du-icon" aria-hidden="true"></i>Melhorar</button><button type="button" data-m="translate" aria-pressed="false"><i class="ti ti-language du-icon" aria-hidden="true"></i>Traduzir para inglês</button><button type="button" data-m="variants" aria-pressed="false"><i class="ti ti-versions du-icon" aria-hidden="true"></i>3 variações</button></div>
     <div class="field"><label for="aiIn" id="aiLbl">Descreva o que você precisa</label><textarea id="aiIn" rows="5" placeholder="Ex.: prompt para transformar foto de produto de lanchonete em imagem de anúncio"></textarea></div>
     <div class="note" id="aiNoKey" hidden>Sem chave de API: use <b>Abrir no Gemini (Pro)</b> (sua assinatura) ou cole uma chave grátis de aistudio.google.com em <b>Ajustes → Gemini</b>.</div>
     <div id="aiErr" role="alert" style="font-size:13px;font-weight:600;color:var(--red)"></div>
     <div class="ds" id="aiWebHint" hidden>Pedido copiado! O Gemini abriu em outra aba: cole lá (Ctrl V), espere a resposta, copie e volte aqui em <b>Colar resposta</b>.</div>
     <div id="aiOutW" hidden><div class="lbl">Resultado <span class="counter" id="aiCnt"></span></div><div class="code" id="aiOut" tabindex="0" style="max-height:34vh"></div></div>
   </div>
-  <div class="df"><button type="button" class="btn" data-act="ai-web" id="aiWeb" title="Copia o pedido e abre o Gemini da sua assinatura Pro">Abrir no Gemini (Pro)</button><button type="button" class="btn" data-act="ai-paste" id="aiPaste" title="Cola aqui a resposta que você copiou do Gemini">Colar resposta</button><button type="button" class="btn" data-act="ai-copy" id="aiCopy" hidden>Copiar</button><button type="button" class="btn primary" data-act="ai-use" id="aiUse" hidden>Usar no editor</button><button class="btn primary" type="submit" id="aiGo"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>Gerar</button></div>
+  <div class="df"><button type="button" class="btn" data-act="ai-web" id="aiWeb" title="Copia o pedido e abre o Gemini da sua assinatura Pro">Abrir no Gemini (Pro)</button><button type="button" class="btn" data-act="ai-paste" id="aiPaste" title="Cola aqui a resposta que você copiou do Gemini">Colar resposta</button><button type="button" class="btn" data-act="ai-copy" id="aiCopy" hidden>Copiar</button><button type="button" class="btn primary" data-act="ai-use" id="aiUse" hidden>Usar no editor</button><button class="btn primary" type="submit" id="aiGo"><i class="ic ti ti-sparkles du-icon" aria-hidden="true"></i>Gerar</button></div>
 </form></dialog>
 
 <!-- Configurações -->
-<dialog id="dSet" aria-labelledby="dsT" style="width:min(720px,calc(100vw - 24px))"><div class="dh"><div><div class="dt" id="dsT">Dados, backup e sincronização</div><div class="ds">Seus prompts ficam neste aparelho. A nuvem é opcional.</div></div><button class="ibtn" data-close aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<dialog id="dSet" aria-labelledby="dsT" style="width:min(720px,calc(100vw - 24px))"><div class="dh"><div><div class="dt" id="dsT">Dados, backup e sincronização</div><div class="ds">Seus prompts ficam neste aparelho. A nuvem é opcional.</div></div><button class="ibtn" data-close aria-label="Fechar"><i class="ic ti ti-x du-icon" aria-hidden="true"></i></button></div>
   <div class="db">
     <div><div class="lbl">Comportamento</div><div style="display:flex;flex-direction:column;gap:8px">
       <div class="setting"><div><strong>Copiar ao salvar</strong><span class="d">Copia o prompt para a área de transferência assim que você salva.</span></div><label class="tog"><input type="checkbox" id="sAuto" aria-label="Copiar ao salvar"><i></i></label></div>
@@ -557,7 +542,7 @@ body::before{content:"";position:fixed;top:-120px;right:-6vw;width:56vw;height:4
       <div style="display:flex;flex-direction:column;gap:10px"><div class="synrow"><div class="field"><label for="gKey">Chave de API</label><input id="gKey" type="password" placeholder="Cole a chave do Google AI Studio" autocomplete="off"></div><div class="field"><label for="gModel">Modelo</label><input id="gModel" list="dlG" autocomplete="off"><datalist id="dlG"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-flash-latest"><option value="gemini-pro-latest"></datalist></div></div>
       <div class="ds">A chave fica só neste aparelho (nunca vai para o GitHub nem para a sincronização). No plano grátis o Google pode usar o que você envia para treinar modelos: não escreva dados sensíveis.</div>
       <div><button class="btn sm" type="button" data-act="ai-test">Testar chave</button> <button class="btn sm" type="button" data-act="ai-models">Buscar modelos disponíveis</button> <span id="gMsg" style="font-size:12.5px;font-weight:600"></span></div></div></div>
-    <div><div class="lbl">Backup</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="bk-json"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Baixar backup (JSON)</button><button class="btn sm" data-act="bk-open"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Restaurar / importar</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
+    <div><div class="lbl">Backup</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="bk-json"><i class="ic ti ti-download du-icon" aria-hidden="true"></i>Baixar backup (JSON)</button><button class="btn sm" data-act="bk-open"><i class="ic ti ti-upload du-icon" aria-hidden="true"></i>Restaurar / importar</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
       <div class="ds" id="bkInfo" style="margin-top:8px"></div></div>
     <div><div class="lbl">Cópias automáticas neste aparelho</div><div id="snaps" class="hlist"></div></div>
   </div></dialog>
@@ -565,6 +550,18 @@ body::before{content:"";position:fixed;top:-120px;right:-6vw;width:56vw;height:4
 <div class="menu" id="menu" role="menu"></div>
 <div id="toasts" popover="manual" role="status" aria-live="polite"></div>
 
+<nav class="du-bottom-nav" aria-label="Navegação principal">
+<button type="button" data-act="nav" data-t="all" aria-pressed="true"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Todos</span></button>
+<button type="button" data-act="nav" data-t="fav" aria-pressed="false"><i class="ti ti-star" aria-hidden="true"></i><span>Favoritos</span></button>
+<button type="button" data-act="nav" data-t="recent" aria-pressed="false"><i class="ti ti-clock" aria-hidden="true"></i><span>Recentes</span></button>
+<button type="button" data-act="nav" data-t="used" aria-pressed="false"><i class="ti ti-flame" aria-hidden="true"></i><span>Mais usados</span></button>
+  <button type="button" id="du-more-toggle" aria-expanded="false" aria-controls="du-mobile-more"><i class="ti ti-dots" aria-hidden="true"></i><span>Mais</span></button>
+</nav>
+<dialog id="du-mobile-more" aria-labelledby="du-mobile-more-title">
+  <div class="du-more-head"><h2 id="du-mobile-more-title">Mais opções</h2><button type="button" class="du-more-close" aria-label="Fechar" autofocus><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="du-more-list"><button type="button" data-act="colnew"><i class="ti ti-folder-plus" aria-hidden="true"></i><span>Nova coleção</span></button></div><h3>Coleções</h3><div class="du-more-list" data-du-list="navCols"></div><h3>Categorias</h3><div class="du-more-list" data-du-list="navCats"></div><h3>Tags</h3><div class="du-more-list" data-du-list="navTags"></div>
+</dialog>
+<script src="dagner-ui/mobile-nav.js?v=1"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -586,7 +583,8 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const nowISO=()=>new Date().toISOString();
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const safeId=id=>{const s=String(id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);return s||uid()};
-const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const DU_ICONS={"plus":"plus","search":"search","star":"star","copy":"copy","dots":"dots","sun":"sun","moon":"moon","set":"adjustments","grid":"layout-grid","list":"list","x":"x","down":"download","up":"upload","edit":"pencil","trash":"trash","hist":"history","flow":"git-branch","clock":"clock","fire":"flame","tag":"tag","wand":"wand","sparkle":"sparkles","cloud":"cloud","check":"check","pin":"pin","prompt":"terminal-2"};
+const ic=(n,extra='')=>`<i class="ic ti ti-${DU_ICONS[n]||'circle'} du-icon${extra?' '+extra:''}" aria-hidden="true"></i>`;
 const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 const fmtDate=d=>d?new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'';
 function ago(d){if(!d)return'nunca';const s=(Date.now()-new Date(d).getTime())/1e3;if(s<60)return'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<604800)return Math.floor(s/86400)+' d';return fmtDate(d)}
@@ -673,13 +671,15 @@ function snip(t){const re=hlRe();if(!re)return t;const m=re.exec(t);return !m||m
 const lvl=n=>n>=20?5:n>=12?4:n>=6?3:n>=3?2:n>=1?1:0;
 const dots=n=>`<span class="dots" title="${plural(n,'uso','usos')}">${[1,2,3,4,5].map(i=>`<i class="${i<=lvl(n)?'on':''}"></i>`).join('')}</span>`;
 function setNum(id,val){const el=$(id),first=el.dataset.v===undefined;el.dataset.v=val;if(first&&!RM&&val>0){const t0=performance.now(),step=t=>{if(el.dataset.v!==String(val)){el.textContent=el.dataset.v;return}const k=Math.min(1,(t-t0)/800);el.textContent=Math.round(val*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}else el.textContent=val}
+const DU_CAT_ICONS={"Imagem":"photo","Vídeo":"video","Texto":"typography","Marketing":"speakerphone","Design":"palette","Código":"code","Pesquisa":"search","Produtividade":"clipboard-check","Outro":"category"};
+function duCatIcon(category){return `<i class="ti ti-${DU_CAT_ICONS[category]||DU_CAT_ICONS.Outro} du-icon" aria-hidden="true"></i>`;}
 function card(p,i,stepN){
   const h=HUE[p.category]??230,nv=varsOf(p.content).size;
   const tags=p.tags.slice(0,4).map(t=>`<span class="chip">#${esc(t)}</span>`).join('');
-  const body=`<div class="lmain"><div class="ctop"><div class="badges"><span class="badge cat">${esc(p.category)}</span>${p.model?`<span class="badge">${esc(p.model)}</span>`:''}${nv?`<span class="badge var" title="Este prompt tem variáveis para preencher">{{ }} ${nv}</span>`:''}${p.pinned?'<span class="badge">Fixado</span>':''}</div></div>
+  const body=`<div class="lmain"><div class="ctop"><span class="pl-cat-icon">${duCatIcon(p.category)}</span><div class="badges"><span class="badge cat">${esc(p.category)}</span>${p.model?`<span class="badge">${esc(p.model)}</span>`:''}${nv?`<span class="badge var" title="Este prompt tem variáveis para preencher">{{ }} ${nv}</span>`:''}${p.pinned?'<span class="badge">Fixado</span>':''}</div></div>
     <h3 data-act="view" tabindex="0" role="button">${hl(p.title)}</h3><div class="prev" data-act="view">${hl(snip(p.content))}</div>${tags?`<div class="chips">${tags}</div>`:''}</div>
     <div class="cfoot"><span class="cmeta">${dots(p.useCount)}<span>${plural(p.useCount,'uso','usos')} · ${p.lastUsedAt?'usado há '+ago(p.lastUsedAt):'nunca usado'}</span></span><div class="cact"><button class="star ${p.favorite?'on':''}" data-act="fav" aria-pressed="${p.favorite}" aria-label="${p.favorite?'Remover dos favoritos':'Favoritar'}">${ic('star')}</button><button class="ibtn" style="width:34px;height:34px" data-act="menu" aria-label="Mais ações para ${esc(p.title)}">${ic('dots')}</button></div></div>`;
-  return `<article class="card${p.id===HOT?' hot':''}" tabindex="0" aria-label="${esc(p.title)}" data-id="${esc(p.id)}" style="--h:${h};animation-delay:${Math.min(i*22,200)}ms"><div class="notch"><button class="cbtn" data-act="copy" aria-label="Copiar prompt" title="Copiar">${ic('copy').replace('class="ic"','class="ic ic-cp"')}${ic('check').replace('class="ic"','class="ic ic-ok"')}</button></div>${stepN?`<span class="step" aria-label="Passo ${stepN}">${stepN}</span>`:''}${body}</article>`;
+  return `<article class="card${p.id===HOT?' hot':''}" tabindex="0" aria-label="${esc(p.title)}" data-id="${esc(p.id)}" style="--h:${h};animation-delay:${Math.min(i*22,200)}ms">${stepN?`<span class="step" aria-label="Passo ${stepN}">${stepN}</span>`:''}${body}<div class="notch"><button class="cbtn" data-act="copy" aria-label="Copiar prompt" title="Copiar">${ic('copy','ic-cp')}${ic('check','ic-ok')}<span class="copy-label">Copiar</span></button></div></article>`;
 }
 function render(){
   const list=viewList();
@@ -704,12 +704,15 @@ function render(){
   /* navegação */
   const cnt={all:D.prompts.length,fav:D.prompts.filter(p=>p.favorite).length,recent:D.prompts.filter(p=>p.lastUsedAt).length,used:D.prompts.filter(p=>p.useCount>0).length};
   const on=(t,v='')=>U.view.t===t&&U.view.v===v?' on':'';
-  $('navMain').innerHTML=[['all','Todos','grid'],['fav','Favoritos','star'],['recent','Recentes','clock'],['used','Mais usados','fire']].map(([t,l,i])=>`<button class="fb${on(t)}" data-act="nav" data-t="${t}">${ic(i)}${l}<span class="cnt">${cnt[t]}</span></button>`).join('');
+  document.querySelectorAll('.du-bottom-nav button[data-t]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.t === U.view.t));
+  });
+  $('navMain').innerHTML=[['all','Todos','grid'],['fav','Favoritos','star'],['recent','Recentes','clock'],['used','Mais usados','fire']].map(([t,l,i])=>`<button class="fb${on(t)}" data-act="nav" data-t="${t}" title="${esc(l)}" aria-label="${esc(l)}" aria-pressed="${!!on(t)}">${ic(i)}<span class="du-main-label">${l}</span><span class="cnt">${cnt[t]}</span></button>`).join('');
   $('navCols').innerHTML=D.collections.map(c=>`<button class="fb${on('col',c.id)}" data-act="nav" data-t="col" data-v="${esc(c.id)}">${ic('flow')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</span><span class="cnt">${c.ids.length}</span></button>`).join('')||'<div class="sidehint">Crie sequências de prompts.</div>';
   const cc={};D.prompts.forEach(p=>cc[p.category]=(cc[p.category]||0)+1);
-  $('navCats').innerHTML=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button class="fb${on('cat',c)}" data-act="nav" data-t="cat" data-v="${esc(c)}"><i class="sw" style="--h:${HUE[c]??230}"></i>${esc(c)}<span class="cnt">${n}</span></button>`).join('')||'<div class="sidehint">Aparecem aqui.</div>';
+  $('navCats').innerHTML=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button class="fb${on('cat',c)}" data-act="nav" data-t="cat" data-v="${esc(c)}">${duCatIcon(c)}<span class="pl-cat-label">${esc(c)}</span><span class="cnt">${n}</span></button>`).join('')||'<div class="sidehint">Aparecem aqui.</div>';
   const tc={};D.prompts.forEach(p=>p.tags.forEach(t=>tc[t]=(tc[t]||0)+1));
-  const pill=(t,v,l,i,n)=>`<button class="pill${on(t,v)}" data-act="nav" data-t="${t}" data-v="${esc(v)}">${i?ic(i):''}${esc(l)}<span class="pn">${n}</span></button>`;
+  const pill=(t,v,l,i,n)=>`<button class="pill${on(t,v)}" aria-pressed="${!!on(t,v)}" data-act="nav" data-t="${t}" data-v="${esc(v)}">${i?ic(i):''}${esc(l)}<span class="pn">${n}</span></button>`;
   $('pills').innerHTML=pill('all','','Todos','grid',cnt.all)+pill('fav','','Favoritos','star',cnt.fav)+Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,n])=>pill('cat',c,c,'',n)).join('');
   $('navTags').innerHTML=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,18).map(([t,n])=>`<button class="tagchip${U.view.t==='tag'&&U.view.v===t?' on':''}" data-act="nav" data-t="tag" data-v="${esc(t)}">#${esc(t)} · ${n}</button>`).join('')||'<div class="sidehint">Sem tags ainda.</div>';
   renderStatus();
